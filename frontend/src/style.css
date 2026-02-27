@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-wide theme tokens */
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-25 text-ink-900 antialiased;
+}
+
+/* Dark mode via `class="dark"` on <html> */
+html.dark :root {
+  color-scheme: dark;
+}
+
+html.dark body {
+  @apply bg-[#070A14] text-white;
+}
+
+/* Background aura */
+.tg-bg {
+  background:
+    radial-gradient(1200px 900px at 10% 10%, rgba(59, 130, 246, 0.25), transparent 60%),
+    radial-gradient(1100px 800px at 90% 20%, rgba(99, 102, 241, 0.22), transparent 55%),
+    radial-gradient(1100px 900px at 40% 110%, rgba(16, 185, 129, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.0));
+}
+
+html.dark .tg-bg {
+  background:
+    radial-gradient(1200px 900px at 10% 10%, rgba(37, 99, 235, 0.30), transparent 60%),
+    radial-gradient(1100px 800px at 90% 20%, rgba(99, 102, 241, 0.18), transparent 55%),
+    radial-gradient(1100px 900px at 40% 110%, rgba(16, 185, 129, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.8), rgba(2, 6, 23, 0.0));
+}
+
+/* Glassmorphism card helper */
+.tg-glass {
+  @apply rounded-2xl border shadow-glass backdrop-blur-xl;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+html.dark .tg-glass {
+  background: rgba(17, 24, 39, 0.55);
+  border-color: rgba(255, 255, 255, 0.10);
+}
